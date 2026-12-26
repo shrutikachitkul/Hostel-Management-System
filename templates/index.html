@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management System</title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="page active-page" id="loginPage">
+        <div class="login-container">
+            <div class="left-panel">
+                <h1>Hostel Management System</h1>
+                <p>Efficiently manage your hostel operations with our comprehensive system. Track room allocations, student records, fee payments, and more.</p>
+            </div>
+            <div class="right-panel">
+                <div class="login-logo">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to access your account</p>
+                </div>
+                
+                <div id="message" class="message"></div>
+                
+                <form class="login-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Enter your username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userType">Login As</label>
+                        <select id="userType" class="form-group-full">
+                            <option value="admin">Admin</option>
+                            <option value="student">Student</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="login-btn">Sign In</button>
+                </form>
+                <div style="text-align: center; margin-top: 20px; color: #666;">
+                    Don't have an account? <a href="#" onclick="showCreateAccount()" style="color: #1a2a6c; text-decoration: none; font-weight: 500;">Create New Account</a>
+                </div>
+                <div id="contactInfo" style="display: none; text-align: center; margin-top: 15px; padding: 15px; background: #f8f9fa; border-radius: 8px; border: 1px solid #e9ecef;">
+                    <h4 style="margin-bottom: 10px; color: #1a2a6c;">Contact Administrator</h4>
+                    <p style="margin: 5px 0;"><strong>Email:</strong> admin@sswcoehostel.edu.in</p>
+                    <p style="margin: 5px 0;"><strong>Phone:</strong> +91-1234567890</p>
+                    <p style="margin: 5px 0;"><strong>Office:</strong> Hostel Office, SSWCOE Campus</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Account Modal -->
+    <div class="modal" id="createAccountModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Account</h2>
+                <button class="close-btn" onclick="closeCreateAccountModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createAccountForm">
+                    <div class="form-group">
+                        <label for="newStudentId">Student ID *</label>
+                        <input type="text" id="newStudentId" placeholder="Enter your student ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newFullName">Full Name *</label>
+                        <input type="text" id="newFullName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newEmail">Email Address *</label>
+                        <input type="email" id="newEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPhone">Phone Number *</label>
+                        <input type="tel" id="newPhone" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">Password *</label>
+                        <input type="password" id="newPassword" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newConfirmPassword">Confirm Password *</label>
+                        <input type="password" id="newConfirmPassword" placeholder="Confirm your password" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeCreateAccountModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rest of the HTML code remains exactly the same as in your previous version -->
+    <!-- Admin Dashboard Page -->
+    <div class="page" id="dashboardPage">
+        <header class="header">
+            <div class="logo" onclick="showPage('dashboardPage')">
+                <h1>🏠 Hostel Management System - Admin</h1>
+            </div>
+            <div class="user-info">
+                <span>Welcome, Admin</span>
+                <img src="https://ui-avatars.com/api/?name=Admin&background=random" alt="Admin">
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="container">
+            <nav class="sidebar">
+                <ul class="sidebar-menu">
+                    <li class="menu-item active" onclick="showPage('dashboardPage')">
+                        <span>📊 Dashboard</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('registrationPage')">
+                        <span>👨‍🎓 Student Registration</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('attendancePage')">
+                        <span>📅 Attendance Management</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('roomsPage')">
+                        <span>🏠 Room Allocation</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <main class="main-content">
+                <div class="welcome-banner">
+                    <h2>Welcome to Admin Dashboard</h2>
+                    <p>Manage student registrations, attendance, and room allocations efficiently</p>
+                </div>
+
+                <div class="stats-cards">
+                    <div class="stat-card" onclick="showPage('roomsPage')">
+                        <div class="stat-icon icon-rooms">🏠</div>
+                        <div class="stat-info">
+                            <h3 id="totalRooms">120</h3>
+                            <p>Total Rooms</p>
+                        </div>
+                    </div>
+                    <div class="stat-card" onclick="showPage('registrationPage')">
+                        <div class="stat-icon icon-students">👨‍🎓</div>
+                        <div class="stat-info">
+                            <h3 id="totalStudents">0</h3>
+                            <p>Registered Students</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon icon-occupancy">📊</div>
+                        <div class="stat-info">
+                            <h3 id="occupancyRate">0%</h3>
+                            <p>Occupancy Rate</p>
+                        </div>
+                    </div>
+                    <div class="stat-card" onclick="showPage('roomsPage')">
+                        <div class="stat-icon icon-vacant">🆓</div>
+                        <div class="stat-info">
+                            <h3 id="vacantRooms">120</h3>
+                            <p>Vacant Rooms</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modules-section">
+                    <h2 class="section-title">Quick Actions</h2>
+                    <div class="modules-grid">
+                        <div class="module-card" onclick="showPage('registrationPage')">
+                            <div class="module-icon">👨‍🎓</div>
+                            <h3>Student Registration</h3>
+                            <p>Register new students and assign rooms. Manage student information, course details, and room allocations efficiently.</p>
+                        </div>
+
+                        <div class="module-card" onclick="showPage('attendancePage')">
+                            <div class="module-icon">📅</div>
+                            <h3>Attendance Management</h3>
+                            <p>Mark and track student attendance daily. Generate reports and monitor student presence in the hostel.</p>
+                        </div>
+
+                        <div class="module-card" onclick="showPage('roomsPage')">
+                            <div class="module-icon">🏠</div>
+                            <h3>Room Allocation</h3>
+                            <p>View room occupancy status, allocate rooms to new students, and manage 4 students per room capacity.</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Student Dashboard Page -->
+    <div class="page" id="studentDashboardPage">
+        <header class="header">
+            <div class="logo" onclick="showPage('studentDashboardPage')">
+                <h1>🏠 Hostel Management System - Student</h1>
+            </div>
+            <div class="user-info">
+                <span id="studentWelcome">Welcome, Student</span>
+                <img src="https://ui-avatars.com/api/?name=Student&background=random" alt="Student">
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="container">
+            <nav class="sidebar">
+                <ul class="sidebar-menu">
+                    <li class="menu-item active" onclick="showPage('studentDashboardPage')">
+                        <span>📊 Dashboard</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('studentAttendancePage')">
+                        <span>📅 My Attendance</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('studentRoomPage')">
+                        <span>🏠 My Room</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('studentRegistrationPage')">
+                        <span>📝 Register</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <main class="main-content">
+                <div class="welcome-banner">
+                    <h2>Welcome to Student Dashboard</h2>
+                    <p>Manage your attendance, view your room details, and update your profile</p>
+                </div>
+
+                <div class="student-dashboard">
+                    <div class="student-profile">
+                        <div class="student-avatar" id="studentAvatar">
+                            <!-- Avatar will be populated with first letter of name -->
+                        </div>
+                        <div class="student-details-info">
+                            <h3 id="studentDashboardName">Student Name</h3>
+                            <p><strong>Student ID:</strong> <span id="studentDashboardId">-</span></p>
+                            <p><strong>Room No:</strong> <span id="studentDashboardRoom">-</span></p>
+                            <p><strong>Course:</strong> <span id="studentDashboardCourse">-</span></p>
+                            <p><strong>College:</strong> <span id="studentDashboardCollege">-</span></p>
+                        </div>
+                    </div>
+
+                    <div class="student-stats">
+                        <div class="student-stat-card">
+                            <h4 id="studentTotalAttendance">0%</h4>
+                            <p>Overall Attendance</p>
+                        </div>
+                        <div class="student-stat-card">
+                            <h4 id="studentPresentDays">0</h4>
+                            <p>Present Days</p>
+                        </div>
+                        <div class="student-stat-card">
+                            <h4 id="studentAbsentDays">0</h4>
+                            <p>Absent Days</p>
+                        </div>
+                        <div class="student-stat-card">
+                            <h4 id="studentRoomMates">0</h4>
+                            <p>Room Mates</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modules-section">
+                    <h2 class="section-title">Quick Actions</h2>
+                    <div class="modules-grid">
+                        <div class="module-card" onclick="showPage('studentAttendancePage')">
+                            <div class="module-icon">📅</div>
+                            <h3>Mark Attendance</h3>
+                            <p>Mark your daily attendance with location verification. View your attendance history and statistics.</p>
+                        </div>
+
+                        <div class="module-card" onclick="showPage('studentRoomPage')">
+                            <div class="module-icon">🏠</div>
+                            <h3>My Room</h3>
+                            <p>View your room details, room mates information, and room facilities.</p>
+                        </div>
+
+                        <div class="module-card" onclick="showPage('studentRegistrationPage')">
+                            <div class="module-icon">📝</div>
+                            <h3>Registration</h3>
+                            <p>Register for hostel accommodation and check your registration status.</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Student Registration Page -->
+    <div class="page" id="studentRegistrationPage">
+        <header class="header">
+            <div class="logo" onclick="showPage('studentDashboardPage')">
+                <h1>🏠 Hostel Management System - Student</h1>
+            </div>
+            <div class="user-info">
+                <span id="studentWelcomeRegister">Welcome, Student</span>
+                <img src="https://ui-avatars.com/api/?name=Student&background=random" alt="Student">
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="container">
+            <nav class="sidebar">
+                <ul class="sidebar-menu">
+                    <li class="menu-item" onclick="showPage('studentDashboardPage')">
+                        <span>📊 Dashboard</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('studentAttendancePage')">
+                        <span>📅 My Attendance</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('studentRoomPage')">
+                        <span>🏠 My Room</span>
+                    </li>
+                    <li class="menu-item active" onclick="showPage('studentRegistrationPage')">
+                        <span>📝 Register</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <main class="main-content">
+                <div class="page-header">
+                    <h2>Student Registration</h2>
+                    <p>Register for hostel accommodation</p>
+                </div>
+
+                <div class="form-container">
+                    <form id="studentRegistrationForm">
+                        <!-- Personal Information Section -->
+                        <h3 style="margin-bottom: 1rem; color: var(--primary); border-bottom: 1px solid #e9ecef; padding-bottom: 0.5rem;">Personal Information</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="studentRegName">Full Name *</label>
+                                <input type="text" id="studentRegName" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="studentRegId">Student ID *</label>
+                                <input type="text" id="studentRegId" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="studentRegDob">Date of Birth *</label>
+                                <input type="date" id="studentRegDob" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="studentRegGender">Gender *</label>
+                                <select id="studentRegGender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="studentRegPhone">Phone Number *</label>
+                                <input type="tel" id="studentRegPhone" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="studentRegEmail">Email Address *</label>
+                                <input type="email" id="studentRegEmail" required>
+                            </div>
+                        </div>
+
+                        <!-- Academic Information Section -->
+                        <h3 style="margin: 2rem 0 1rem; color: var(--primary); border-bottom: 1px solid #e9ecef; padding-bottom: 0.5rem;">Academic Information</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="studentRegCollege">College Name *</label>
+                                <input type="text" id="studentRegCollege" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="studentRegCourse">Course *</label>
+                                <input type="text" id="studentRegCourse" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="studentRegYear">Year *</label>
+                                <select id="studentRegYear" required>
+                                    <option value="">Select Year</option>
+                                    <option value="1">1st Year</option>
+                                    <option value="2">2nd Year</option>
+                                    <option value="3">3rd Year</option>
+                                    <option value="4">4th Year</option>
+                                </select>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="studentRegRollNo">Roll Number *</label>
+                                <input type="text" id="studentRegRollNo" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="studentRegDepartment">Department *</label>
+                                <input type="text" id="studentRegDepartment" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="studentRegSemester">Semester *</label>
+                                <select id="studentRegSemester" required>
+                                    <option value="">Select Semester</option>
+                                    <option value="1">1st Semester</option>
+                                    <option value="2">2nd Semester</option>
+                                    <option value="3">3rd Semester</option>
+                                    <option value="4">4th Semester</option>
+                                    <option value="5">5th Semester</option>
+                                    <option value="6">6th Semester</option>
+                                    <option value="7">7th Semester</option>
+                                    <option value="8">8th Semester</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Address Information Section -->
+                        <h3 style="margin: 2rem 0 1rem; color: var(--primary); border-bottom: 1px solid #e9ecef; padding-bottom: 0.5rem;">Address Information</h3>
+                        
+                        <div class="form-group-full">
+                            <label for="studentRegAddress">Permanent Address *</label>
+                            <textarea id="studentRegAddress" rows="3" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="studentRegCity">City *</label>
+                                <input type="text" id="studentRegCity" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="studentRegState">State *</label>
+                                <input type="text" id="studentRegState" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="studentRegPincode">Pincode *</label>
+                                <input type="text" id="studentRegPincode" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="studentRegCountry">Country *</label>
+                                <input type="text" id="studentRegCountry" value="India" required>
+                            </div>
+                        </div>
+
+                        <!-- Emergency Contact Section -->
+                        <h3 style="margin: 2rem 0 1rem; color: var(--primary); border-bottom: 1px solid #e9ecef; padding-bottom: 0.5rem;">Emergency Contact</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="studentRegEmergencyContact">Emergency Contact Name *</label>
+                                <input type="text" id="studentRegEmergencyContact" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="studentRegEmergencyRelation">Relationship *</label>
+                                <input type="text" id="studentRegEmergencyRelation" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="studentRegEmergencyPhone">Emergency Phone *</label>
+                                <input type="tel" id="studentRegEmergencyPhone" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="studentRegEmergencyEmail">Emergency Email</label>
+                                <input type="email" id="studentRegEmergencyEmail">
+                            </div>
+                        </div>
+
+                        <!-- Additional Information Section -->
+                        <h3 style="margin: 2rem 0 1rem; color: var(--primary); border-bottom: 1px solid #e9ecef; padding-bottom: 0.5rem;">Additional Information</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="studentRegBloodGroup">Blood Group</label>
+                                <select id="studentRegBloodGroup">
+                                    <option value="">Select Blood Group</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                </select>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="studentRegMedicalConditions">Medical Conditions</label>
+                                <input type="text" id="studentRegMedicalConditions" placeholder="Any known medical conditions">
+                            </div>
+                        </div>
+
+                        <div class="form-group-full">
+                            <label for="studentRegSpecialRequirements">Special Requirements</label>
+                            <textarea id="studentRegSpecialRequirements" rows="2" placeholder="Any special requirements or preferences"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="showPage('studentDashboardPage')">Back to Dashboard</button>
+                            <button type="button" class="btn btn-warning" onclick="resetStudentRegistrationForm()">Reset Form</button>
+                            <button type="submit" class="btn btn-primary">Submit Registration</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-container" style="margin-top: 2rem;">
+                    <h3>Registration Status</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>College</th>
+                                <th>Course</th>
+                                <th>Year</th>
+                                <th>Status</th>
+                                <th>Registration Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentRegistrationStatus">
+                            <!-- Student registration status will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Student Attendance Page -->
+    <div class="page" id="studentAttendancePage">
+        <header class="header">
+            <div class="logo" onclick="showPage('studentDashboardPage')">
+                <h1>🏠 Hostel Management System - Student</h1>
+            </div>
+            <div class="user-info">
+                <span id="studentWelcomeAttendance">Welcome, Student</span>
+                <img src="https://ui-avatars.com/api/?name=Student&background=random" alt="Student">
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="container">
+            <nav class="sidebar">
+                <ul class="sidebar-menu">
+                    <li class="menu-item" onclick="showPage('studentDashboardPage')">
+                        <span>📊 Dashboard</span>
+                    </li>
+                    <li class="menu-item active" onclick="showPage('studentAttendancePage')">
+                        <span>📅 My Attendance</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('studentRoomPage')">
+                        <span>🏠 My Room</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('studentRegistrationPage')">
+                        <span>📝 Register</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <main class="main-content">
+                <div class="page-header">
+                    <h2>My Attendance</h2>
+                    <p>Mark your attendance - You must be at SSWCOE campus to mark present</p>
+                </div>
+
+                <div class="attendance-controls">
+                    <div class="date-selector">
+                        <label for="studentAttendanceDate">Today's Date:</label>
+                        <input type="date" id="studentAttendanceDate" readonly>
+                    </div>
+                    <div class="attendance-status">
+                        <div class="status-indicator">
+                            <div class="status-color present"></div>
+                            <span>Present</span>
+                        </div>
+                        <div class="status-indicator">
+                            <div class="status-color absent"></div>
+                            <span>Absent</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="studentLocationStatus" class="location-status">
+                    <!-- Student location status will be displayed here -->
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-success" onclick="markStudentAttendance()">Mark Present</button>
+                    <button class="btn btn-danger" onclick="markStudentAbsent()">Mark Absent</button>
+                </div>
+
+                <div class="table-container" style="margin-top: 2rem;">
+                    <h3>Your Attendance History</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Location Verified</th>
+                                <th>Distance</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentAttendanceHistory">
+                            <!-- Student attendance history will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Student Room Page -->
+    <div class="page" id="studentRoomPage">
+        <header class="header">
+            <div class="logo" onclick="showPage('studentDashboardPage')">
+                <h1>🏠 Hostel Management System - Student</h1>
+            </div>
+            <div class="user-info">
+                <span id="studentWelcomeRoom">Welcome, Student</span>
+                <img src="https://ui-avatars.com/api/?name=Student&background=random" alt="Student">
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="container">
+            <nav class="sidebar">
+                <ul class="sidebar-menu">
+                    <li class="menu-item" onclick="showPage('studentDashboardPage')">
+                        <span>📊 Dashboard</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('studentAttendancePage')">
+                        <span>📅 My Attendance</span>
+                    </li>
+                    <li class="menu-item active" onclick="showPage('studentRoomPage')">
+                        <span>🏠 My Room</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('studentRegistrationPage')">
+                        <span>📝 Register</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <main class="main-content">
+                <div class="page-header">
+                    <h2>My Room Details</h2>
+                    <p>View your room information and room mates</p>
+                </div>
+
+                <div class="student-dashboard">
+                    <div class="student-details">
+                        <div class="student-detail-card">
+                            <h4>Room Information</h4>
+                            <p><strong>Room Number:</strong> <span id="studentRoomNumber">-</span></p>
+                            <p><strong>Room Status:</strong> <span id="studentRoomStatus">-</span></p>
+                            <p><strong>Capacity:</strong> <span id="studentRoomCapacity">-</span> students</p>
+                            <p><strong>Occupancy:</strong> <span id="studentRoomOccupancy">-</span> / <span id="studentRoomCapacity2">-</span></p>
+                        </div>
+                        <div class="student-detail-card">
+                            <h4>Room Facilities</h4>
+                            <p>✓ Study Table & Chair</p>
+                            <p>✓ Bed & Mattress</p>
+                            <p>✓ Wardrobe</p>
+                            <p>✓ Wi-Fi Connection</p>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 2rem;">Room Mates</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Student ID</th>
+                                    <th>Course</th>
+                                    <th>Year</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentRoomMates">
+                                <!-- Room mates will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Student Registration Page (Admin) -->
+    <div class="page" id="registrationPage">
+        <header class="header">
+            <div class="logo" onclick="showPage('dashboardPage')">
+                <h1>🏠 Hostel Management System - Admin</h1>
+            </div>
+            <div class="user-info">
+                <span>Welcome, Admin</span>
+                <img src="https://ui-avatars.com/api/?name=Admin&background=random" alt="Admin">
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="container">
+            <nav class="sidebar">
+                <ul class="sidebar-menu">
+                    <li class="menu-item" onclick="showPage('dashboardPage')">
+                        <span>📊 Dashboard</span>
+                    </li>
+                    <li class="menu-item active" onclick="showPage('registrationPage')">
+                        <span>👨‍🎓 Student Registration</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('attendancePage')">
+                        <span>📅 Attendance Management</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('roomsPage')">
+                        <span>🏠 Room Allocation</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <main class="main-content">
+                <div class="page-header">
+                    <h2>Student Registration</h2>
+                    <p>Register new students and manage their information</p>
+                </div>
+
+                <div class="form-container">
+                    <form id="registrationForm">
+                        <input type="hidden" id="editIndex" value="-1">
+                        
+                        <!-- Personal Information Section -->
+                        <h3 style="margin-bottom: 1rem; color: var(--primary); border-bottom: 1px solid #e9ecef; padding-bottom: 0.5rem;">Personal Information</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="studentName">Full Name *</label>
+                                <input type="text" id="studentName" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="studentId">Student ID *</label>
+                                <input type="text" id="studentId" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="dateOfBirth">Date of Birth *</label>
+                                <input type="date" id="dateOfBirth" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="gender">Gender *</label>
+                                <select id="gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" required>
+                            </div>
+                        </div>
+
+                        <!-- Academic Information Section -->
+                        <h3 style="margin: 2rem 0 1rem; color: var(--primary); border-bottom: 1px solid #e9ecef; padding-bottom: 0.5rem;">Academic Information</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="collegeName">College Name *</label>
+                                <input type="text" id="collegeName" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="course">Course *</label>
+                                <input type="text" id="course" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="year">Year *</label>
+                                <select id="year" required>
+                                    <option value="">Select Year</option>
+                                    <option value="1">1st Year</option>
+                                    <option value="2">2nd Year</option>
+                                    <option value="3">3rd Year</option>
+                                    <option value="4">4th Year</option>
+                                </select>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="rollNo">Roll Number *</label>
+                                <input type="text" id="rollNo" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="department">Department *</label>
+                                <input type="text" id="department" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="semester">Semester *</label>
+                                <select id="semester" required>
+                                    <option value="">Select Semester</option>
+                                    <option value="1">1st Semester</option>
+                                    <option value="2">2nd Semester</option>
+                                    <option value="3">3rd Semester</option>
+                                    <option value="4">4th Semester</option>
+                                    <option value="5">5th Semester</option>
+                                    <option value="6">6th Semester</option>
+                                    <option value="7">7th Semester</option>
+                                    <option value="8">8th Semester</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Address Information Section -->
+                        <h3 style="margin: 2rem 0 1rem; color: var(--primary); border-bottom: 1px solid #e9ecef; padding-bottom: 0.5rem;">Address Information</h3>
+                        
+                        <div class="form-group-full">
+                            <label for="address">Permanent Address *</label>
+                            <textarea id="address" rows="3" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="city">City *</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="state">State *</label>
+                                <input type="text" id="state" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="pincode">Pincode *</label>
+                                <input type="text" id="pincode" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="country">Country *</label>
+                                <input type="text" id="country" value="India" required>
+                            </div>
+                        </div>
+
+                        <!-- Emergency Contact Section -->
+                        <h3 style="margin: 2rem 0 1rem; color: var(--primary); border-bottom: 1px solid #e9ecef; padding-bottom: 0.5rem;">Emergency Contact</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="emergencyContact">Emergency Contact Name *</label>
+                                <input type="text" id="emergencyContact" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="emergencyRelation">Relationship *</label>
+                                <input type="text" id="emergencyRelation" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="emergencyPhone">Emergency Phone *</label>
+                                <input type="tel" id="emergencyPhone" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="emergencyEmail">Emergency Email</label>
+                                <input type="email" id="emergencyEmail">
+                            </div>
+                        </div>
+
+                        <!-- Room Allocation Section -->
+                        <h3 style="margin: 2rem 0 1rem; color: var(--primary); border-bottom: 1px solid #e9ecef; padding-bottom: 0.5rem;">Room Allocation</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="roomNumber">Room Number *</label>
+                                <select id="roomNumber" required>
+                                    <option value="">Select Room</option>
+                                </select>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="joiningDate">Joining Date *</label>
+                                <input type="date" id="joiningDate" required>
+                            </div>
+                        </div>
+
+                        <!-- Additional Information Section -->
+                        <h3 style="margin: 2rem 0 1rem; color: var(--primary); border-bottom: 1px solid #e9ecef; padding-bottom: 0.5rem;">Additional Information</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="bloodGroup">Blood Group</label>
+                                <select id="bloodGroup">
+                                    <option value="">Select Blood Group</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                </select>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="medicalConditions">Medical Conditions</label>
+                                <input type="text" id="medicalConditions" placeholder="Any known medical conditions">
+                            </div>
+                        </div>
+
+                        <div class="form-group-full">
+                            <label for="specialRequirements">Special Requirements</label>
+                            <textarea id="specialRequirements" rows="2" placeholder="Any special requirements or preferences"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="showPage('dashboardPage')">Back to Dashboard</button>
+                            <button type="button" class="btn btn-warning" onclick="resetForm()">Reset Form</button>
+                            <button type="submit" class="btn btn-primary" id="submitBtn">Register Student</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-container" style="margin-top: 2rem;">
+                    <h3>Registered Students</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>College</th>
+                                <th>Course</th>
+                                <th>Year</th>
+                                <th>Room No.</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTable">
+                            <!-- Students will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Attendance Management Page -->
+    <div class="page" id="attendancePage">
+        <header class="header">
+            <div class="logo" onclick="showPage('dashboardPage')">
+                <h1>🏠 Hostel Management System - Admin</h1>
+            </div>
+            <div class="user-info">
+                <span>Welcome, Admin</span>
+                <img src="https://ui-avatars.com/api/?name=Admin&background=random" alt="Admin">
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="container">
+            <nav class="sidebar">
+                <ul class="sidebar-menu">
+                    <li class="menu-item" onclick="showPage('dashboardPage')">
+                        <span>📊 Dashboard</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('registrationPage')">
+                        <span>👨‍🎓 Student Registration</span>
+                    </li>
+                    <li class="menu-item active" onclick="showPage('attendancePage')">
+                        <span>📅 Attendance Management</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('roomsPage')">
+                        <span>🏠 Room Allocation</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <main class="main-content">
+                <div class="page-header">
+                    <h2>Attendance Management</h2>
+                    <p>Mark and track student attendance with location verification at SSWCOE</p>
+                </div>
+
+                <div class="attendance-controls">
+                    <div class="date-selector">
+                        <label for="attendanceDate">Select Date:</label>
+                        <input type="date" id="attendanceDate">
+                    </div>
+                    <div class="attendance-status">
+                        <div class="status-indicator">
+                            <div class="status-color present"></div>
+                            <span>Present</span>
+                        </div>
+                        <div class="status-indicator">
+                            <div class="status-color absent"></div>
+                            <span>Absent</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="locationStatus" class="location-status">
+                    <!-- Location status will be displayed here -->
+                </div>
+
+                <<!-- In the Attendance Management Page section, update the table headers -->
+<div class="table-container">
+    <table class="data-table attendance-table">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Room No.</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Location Verified</th>
+                <th>Distance</th>
+                <th>Time</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="attendanceTable">
+            <!-- Attendance records will be populated here -->
+        </tbody>
+    </table>
+</div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Room Allocation Page -->
+    <div class="page" id="roomsPage">
+        <header class="header">
+            <div class="logo" onclick="showPage('dashboardPage')">
+                <h1>🏠 Hostel Management System - Admin</h1>
+            </div>
+            <div class="user-info">
+                <span>Welcome, Admin</span>
+                <img src="https://ui-avatars.com/api/?name=Admin&background=random" alt="Admin">
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="container">
+            <nav class="sidebar">
+                <ul class="sidebar-menu">
+                    <li class="menu-item" onclick="showPage('dashboardPage')">
+                        <span>📊 Dashboard</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('registrationPage')">
+                        <span>👨‍🎓 Student Registration</span>
+                    </li>
+                    <li class="menu-item" onclick="showPage('attendancePage')">
+                        <span>📅 Attendance Management</span>
+                    </li>
+                    <li class="menu-item active" onclick="showPage('roomsPage')">
+                        <span>🏠 Room Allocation</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <main class="main-content">
+                <div class="page-header">
+                    <h2>Room Allocation</h2>
+                    <p>View and manage room allocations</p>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="showPage('dashboardPage')">Back to Dashboard</button>
+                </div>
+
+                <div class="room-grid" id="roomGrid">
+                    <!-- Room cards will be populated here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="roomDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalRoomTitle">Room Details</h2>
+                <button class="close-btn" onclick="closeModal('roomDetailsModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="modalRoomDetails">
+                <!-- Room details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
